@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Ligo Local Auth Relay</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 40px 24px; max-width: 520px; margin: 0 auto; color: #18181b; }
+    code { background: #f4f4f5; padding: 6px 10px; border-radius: 8px; word-break: break-all; display: block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h3>正在回传本机 Ligo 完成绑定</h3>
+  <p id="msg">如浏览器未自动跳转，请复制下方地址栏链接发给 Ligo。</p>
+  <code id="raw"></code>
+  <script>
+    (function () {
+      var qs = window.location.search || '';
+      document.getElementById('raw').textContent = window.location.href;
+      if (qs.indexOf('code=') !== -1 || qs.indexOf('error=') !== -1) {
+        window.location.replace('http://127.0.0.1:17391/callback' + qs);
+      }
+    })();
+  </script>
+</body>
+</html>
